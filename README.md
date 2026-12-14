@@ -1,4 +1,4 @@
-﻿\# AI Wheel Inspection System
+\# AI Wheel Inspection System
 
 
 

@@ -1,4 +1,4 @@
-\# AI Wheel Inspection System
+﻿\# AI Wheel Inspection System
 
 
 
@@ -297,4 +297,5 @@ Load index and speed rating were not recognized by OCR in any of the photos; the
 \- Mobile capture workflow with guidance for taking a good photo.
 
 \- CI pipeline and Docker deployment.
+
 

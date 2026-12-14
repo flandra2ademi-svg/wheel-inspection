@@ -44,10 +44,23 @@ def test_invalid_speed_rating_is_ignored():
     assert r.load_index == 91 and r.speed_rating is None
 
 
-def test_unrealistic_size_rejected():
-    assert parse_tire_text("205/55R99 91V").width is None
+def test_unrealistic_rim_rejected_but_size_kept():
+    r = parse_tire_text("205/55R99 91V")
+    assert r.width == 205 and r.aspect_ratio == 55
+    assert r.rim_diameter is None
 
 
 def test_garbage_text():
     r = parse_tire_text("HELLO WORLD")
     assert r.width is None and r.rim_diameter is None
+
+
+def test_real_photo_rim_misread_keeps_width_and_aspect():
+    r = parse_tire_text("SNE 215/55810 M4")
+    assert (r.width, r.aspect_ratio) == (215, 55)
+    assert r.rim_diameter is None
+
+
+def test_real_photo_rim_in_separate_segment():
+    r = parse_tire_text("R2O VX 255/45 HO3 26")
+    assert (r.width, r.aspect_ratio, r.rim_diameter) == (255, 45, 20)

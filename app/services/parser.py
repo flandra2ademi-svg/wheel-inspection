@@ -3,11 +3,10 @@ from dataclasses import dataclass, asdict
 
 VALID_SPEED = set("JKLMNPQRSTUHVWY")
 
-# 205/55R16 91V  (toleron hapesira, ZR, vizë)
-SIZE_RE = re.compile(
-    r"(\d{3})\s*/\s*(\d{2})\s*(?:Z?R|-)?\s*(\d{2})"
-    r"(?:\s*(\d{2,3})\s*([A-Z]))?"
-)
+SIZE_RE = re.compile(r"(\d{3})\s*/\s*(\d{2})")
+RIM_AFTER_SIZE_RE = re.compile(r"\s*(?:Z?R|-)?\s*(\d{2})")
+RIM_ANYWHERE_RE = re.compile(r"Z?R\s*(\d{2})\b")
+LOAD_SPEED_RE = re.compile(r"\s*(\d{2,3})\s*([A-Z])\b")
 TAIL_RE = re.compile(r"\b(\d{2,3})\s*([A-Z])\b")
 
 
@@ -26,31 +25,60 @@ class TireInfo:
 
 def _normalize(text: str) -> str:
     """Shkronja te medha + O -> 0 kur eshte ngjitur me shifra."""
-    text = text.upper()
-    return re.sub(r"(?<=\d)O|O(?=\d)", "0", text)
+    return re.sub(r"(?<=\d)O|O(?=\d)", "0", text.upper())
+
+
+def _valid_rim(v: int) -> bool:
+    return 12 <= v <= 24
+
+
+def _valid_load(v: str) -> bool:
+    return 50 <= int(v) <= 130
 
 
 def parse_tire_text(text: str) -> TireInfo:
+    """Cdo fushe nxirret vecmas; ajo qe nuk gjehet ose nuk eshte reale mbetet None."""
     info = TireInfo(raw_text=text)
     norm = _normalize(text)
+    pos = None
 
     for m in SIZE_RE.finditer(norm):
-        width, aspect, rim = int(m.group(1)), int(m.group(2)), int(m.group(3))
-        if not (125 <= width <= 355 and 25 <= aspect <= 85 and 12 <= rim <= 24):
-            continue  # nuk duket si permasa reale, provo tjetren
+        width, aspect = int(m.group(1)), int(m.group(2))
+        if 125 <= width <= 355 and 25 <= aspect <= 85:
+            info.width, info.aspect_ratio = width, aspect
+            pos = m.end()
+            break
 
-        info.width, info.aspect_ratio, info.rim_diameter = width, aspect, rim
+    if pos is not None:
+        r = RIM_AFTER_SIZE_RE.match(norm, pos)
+        if r and _valid_rim(int(r.group(1))):
+            info.rim_diameter = int(r.group(1))
+            pos = r.end()
 
-        load, speed = m.group(4), m.group(5)
-        if not load:  # ndoshta OCR i ka ndare ne segmente te ndryshme
-            tail = TAIL_RE.search(norm, m.end())
-            if tail:
-                load, speed = tail.groups()
+    if info.rim_diameter is None:
+        for r in RIM_ANYWHERE_RE.finditer(norm):
+            if _valid_rim(int(r.group(1))):
+                info.rim_diameter = int(r.group(1))
+                if pos is None:
+                    pos = r.end()
+                break
 
-        if load and 50 <= int(load) <= 130:
+    if pos is None:
+        return info
+
+    ls = LOAD_SPEED_RE.match(norm, pos)
+    if ls:
+        load, speed = ls.groups()
+        if _valid_load(load):
             info.load_index = int(load)
-        if speed and speed in VALID_SPEED:
+        if speed in VALID_SPEED:
             info.speed_rating = speed
-        break
+    else:
+        for t in TAIL_RE.finditer(norm, pos):
+            load, speed = t.groups()
+            if _valid_load(load) and speed in VALID_SPEED:
+                info.load_index = int(load)
+                info.speed_rating = speed
+                break
 
     return info

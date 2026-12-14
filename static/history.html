@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historia e inspektimeve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Wheel Inspection</h1>
+    <nav>
+      <a href="index.html">Inspektim i ri</a>
+      <a href="history.html" class="active">Historia</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Historia e inspektimeve</h2>
+      <p id="summary" class="hint"></p>
+      <p id="empty" class="hint" hidden>Nuk ka inspektime të ruajtura ende.</p>
+
+      <table id="history-table" hidden>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Foto</th>
+            <th>Data</th>
+            <th>Përmasa</th>
+            <th>Ngarkesa / shpejtësia</th>
+            <th>Korrigjime</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="history.js"></script>
+</body>
+</html>

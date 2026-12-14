@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Wheel Inspection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>AI Wheel Inspection</h1>
+    <nav>
+      <a href="index.html" class="active">Inspektim i ri</a>
+      <a href="history.html">Historia</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Ngarko foton e gomës</h2>
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
+      <button id="analyze-btn" type="button" disabled>Analizo me OCR</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="review-section" class="card" hidden>
+      <h2>2. Rishiko dhe korrigjo</h2>
+      <p class="hint">
+        OCR-i mund të gabojë. Kontrollo çdo fushë me foton dhe korrigjo
+        ç'është e gabuar. Fushat e zbrazëta nuk u njohën.
+      </p>
+
+      <div class="review-grid">
+        <img id="preview" alt="Foto e gomës">
+
+        <form id="review-form">
+          <label>Gjerësia (mm)
+            <input type="number" name="width" min="125" max="355" placeholder="p.sh. 205">
+          </label>
+          <label>Raporti i lartësisë (%)
+            <input type="number" name="aspect_ratio" min="25" max="85" placeholder="p.sh. 55">
+          </label>
+          <label>Diametri i fellnës (inç)
+            <input type="number" name="rim_diameter" min="12" max="24" placeholder="p.sh. 16">
+          </label>
+          <label>Indeksi i ngarkesës
+            <input type="number" name="load_index" min="50" max="130" placeholder="p.sh. 91">
+          </label>
+          <label>Shkalla e shpejtësisë
+            <input type="text" name="speed_rating" maxlength="1" placeholder="p.sh. V">
+          </label>
+
+          <details>
+            <summary>Teksti i lexuar nga OCR</summary>
+            <pre id="raw-text"></pre>
+          </details>
+
+          <button type="submit" id="save-btn">Konfirmo dhe ruaj</button>
+        </form>
+      </div>
+
+      <p id="save-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

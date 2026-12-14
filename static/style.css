@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f3f4f6;
+  color: #1f2937;
+}
+
+header {
+  background: #111827;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header h1 { margin: 0; font-size: 1.25rem; }
+nav a { color: #9ca3af; text-decoration: none; margin-left: 16px; }
+nav a.active, nav a:hover { color: #fff; }
+
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.card h2 { margin-top: 0; font-size: 1.1rem; }
+
+.hint { color: #6b7280; font-size: 0.9rem; }
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #1d4ed8; }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+
+.status { min-height: 1.4em; margin: 10px 0 0; color: #374151; }
+.status.error { color: #b91c1c; }
+
+.review-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+@media (max-width: 700px) {
+  .review-grid { grid-template-columns: 1fr; }
+}
+
+#preview {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  background: #e5e7eb;
+  border-radius: 8px;
+}
+
+form label { display: block; margin-bottom: 12px; font-size: 0.9rem; font-weight: 600; }
+form input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+form input:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+
+details { margin: 8px 0 16px; font-size: 0.9rem; }
+pre { background: #f3f4f6; padding: 8px; border-radius: 6px; white-space: pre-wrap; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e7eb; }
+th { background: #f9fafb; }
+td img { width: 64px; height: 48px; object-fit: cover; border-radius: 4px; display: block; }

@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
-
+from fastapi.staticfiles import StaticFiles
 from app.database import (
     create_inspection,
     get_inspection,
@@ -84,4 +84,7 @@ def get_one_inspection(inspection_id: int):
     row = get_inspection(inspection_id)
     if row is None:
         raise HTTPException(status_code=404, detail="Inspektimi nuk u gjet")
-    return row
+    return row																				
+
+app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
+app.mount("/", StaticFiles(directory="static", html=True), name="static")
